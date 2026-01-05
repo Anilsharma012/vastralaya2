@@ -208,14 +208,17 @@ const ProductDetail = () => {
     try {
       setAddingToCart(true);
       const variant = product.variants[selectedVariant];
+      const variantPrice = variant?.price || product.price;
+      const variantImage = variant?.images?.[0] || product.images?.[0] || '/placeholder-product.jpg';
+
       // Pass product data directly to checkout page via state
       navigate('/checkout', {
         state: {
           buyNowProduct: {
             productId: product._id,
             name: product.name,
-            price: currentPrice,
-            image: allImages[0],
+            price: variantPrice,
+            image: variantImage,
             quantity,
             size: variant?.size,
             color: variant?.color,
