@@ -381,20 +381,36 @@ const CheckoutPage = () => {
                 <h2 className="text-lg font-bold mb-4">Order Summary</h2>
                 
                 <div className="space-y-3 mb-4">
-                  {cart?.items.map((item) => (
-                    <div key={item._id} className="flex gap-3">
+                  {buyNowProduct ? (
+                    <div className="flex gap-3">
                       <div className="w-12 h-16 bg-muted rounded overflow-hidden flex-shrink-0">
-                        {item.productId?.images?.[0] && (
-                          <img src={item.productId.images[0]} alt="" className="w-full h-full object-cover" />
+                        {buyNowProduct.image && (
+                          <img src={buyNowProduct.image} alt="" className="w-full h-full object-cover" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm line-clamp-1">{item.productId?.name}</p>
-                        <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
-                        <p className="text-sm font-medium">{formatPrice((item.productId?.price || 0) * item.quantity)}</p>
+                        <p className="text-sm line-clamp-1">{buyNowProduct.name}</p>
+                        <p className="text-xs text-muted-foreground">Qty: {buyNowProduct.quantity}</p>
+                        {buyNowProduct.size && <p className="text-xs text-muted-foreground">Size: {buyNowProduct.size}</p>}
+                        <p className="text-sm font-medium">{formatPrice(buyNowProduct.price * buyNowProduct.quantity)}</p>
                       </div>
                     </div>
-                  ))}
+                  ) : (
+                    cart?.items.map((item) => (
+                      <div key={item._id} className="flex gap-3">
+                        <div className="w-12 h-16 bg-muted rounded overflow-hidden flex-shrink-0">
+                          {item.productId?.images?.[0] && (
+                            <img src={item.productId.images[0]} alt="" className="w-full h-full object-cover" />
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm line-clamp-1">{item.productId?.name}</p>
+                          <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
+                          <p className="text-sm font-medium">{formatPrice((item.productId?.price || 0) * item.quantity)}</p>
+                        </div>
+                      </div>
+                    ))
+                  )}
                 </div>
                 
                 <Separator className="my-4" />
