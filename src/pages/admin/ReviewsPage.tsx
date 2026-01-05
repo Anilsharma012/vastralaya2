@@ -255,8 +255,13 @@ const ReviewsPage = () => {
         )}
       </div>
 
-      <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
-        <DialogContent className="max-w-lg">
+      <Dialog open={!!selectedReview} onOpenChange={(open) => {
+        if (!open) {
+          setSelectedReview(null);
+          setAdminImages([]);
+        }
+      }}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Review Details</DialogTitle>
           </DialogHeader>
@@ -273,13 +278,58 @@ const ReviewsPage = () => {
                 <p className="text-muted-foreground mt-2">{selectedReview.comment}</p>
               </div>
               {selectedReview.images?.length > 0 && (
-                <div className="flex gap-2 flex-wrap">
-                  {selectedReview.images.map((img, i) => (
-                    <img key={i} src={img} alt="" className="w-20 h-20 object-cover rounded" />
-                  ))}
+                <div>
+                  <p className="text-sm font-semibold mb-2">Review Images</p>
+                  <div className="flex gap-2 flex-wrap">
+                    {selectedReview.images.map((img, i) => (
+                      <img key={i} src={img} alt="" className="w-20 h-20 object-cover rounded" />
+                    ))}
+                  </div>
                 </div>
               )}
-              <div className="text-sm text-muted-foreground space-y-1">
+
+              <div className="border-t pt-4 space-y-3">
+                <p className="text-sm font-semibold">Add Photos (Admin)</p>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleAdminImageChange}
+                  disabled={uploadingImages}
+                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground text-sm"
+                />
+
+                {adminImages.length > 0 && (
+                  <div>
+                    <p className="text-xs text-muted-foreground mb-2">Preview ({adminImages.length} new)</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {adminImages.map((img, idx) => (
+                        <div key={idx} className="relative group">
+                          <img src={img} alt="Admin upload" className="w-full h-20 object-cover rounded border border-border" />
+                          <button
+                            onClick={() => removeAdminImage(idx)}
+                            disabled={uploadingImages}
+                            className="absolute top-0 right-0 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                            type="button"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Button
+                      onClick={handleUploadAdminImages}
+                      disabled={uploadingImages || adminImages.length === 0}
+                      className="w-full mt-3"
+                    >
+                      {uploadingImages ? "Uploading..." : `Upload ${adminImages.length} Image${adminImages.length !== 1 ? 's' : ''}`}
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              <div className="border-t pt-4 text-sm text-muted-foreground space-y-1">
                 <p>Customer: {selectedReview.userId?.name} ({selectedReview.userId?.email})</p>
                 <p>Product: {selectedReview.productId?.name}</p>
                 <p>Date: {new Date(selectedReview.createdAt).toLocaleString()}</p>
