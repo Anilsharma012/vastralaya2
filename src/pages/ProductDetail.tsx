@@ -208,9 +208,21 @@ const ProductDetail = () => {
     try {
       setAddingToCart(true);
       const variant = product.variants[selectedVariant];
-      // Suppress toast for Buy Now flow as we're navigating to checkout
-      await addToCart(product._id, quantity, variant?.size, variant?.color, true);
-      navigate('/checkout');
+      // Pass product data directly to checkout page via state
+      navigate('/checkout', {
+        state: {
+          buyNowProduct: {
+            productId: product._id,
+            name: product.name,
+            price: currentPrice,
+            image: allImages[0],
+            quantity,
+            size: variant?.size,
+            color: variant?.color,
+            variantId: variant?._id
+          }
+        }
+      });
     } catch (err) {
       toast({
         title: "Error",
