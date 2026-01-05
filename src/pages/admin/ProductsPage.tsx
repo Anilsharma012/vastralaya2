@@ -78,6 +78,14 @@ const ProductsPage = () => {
   const [sizeChartRows, setSizeChartRows] = useState<any[]>([]);
   const [showSizeChartForm, setShowSizeChartForm] = useState(false);
 
+  const [sizeInventory, setSizeInventory] = useState({
+    S: 0,
+    M: 0,
+    L: 0,
+    XL: 0,
+    XXL: 0
+  });
+
   const generateSlug = (name: string) => {
     return name
       .toLowerCase()
