@@ -163,7 +163,7 @@ const CheckoutPage = () => {
       return;
     }
 
-    if (!cart?.items.length) {
+    if (!buyNowProduct && !cart?.items.length) {
       toast({ title: 'Your cart is empty', variant: 'destructive' });
       return;
     }
@@ -171,14 +171,24 @@ const CheckoutPage = () => {
     try {
       setIsPlacingOrder(true);
       const address = addresses.find(a => a._id === selectedAddress);
-      
+
+      // Use buyNowProduct if available, otherwise use cart items
+      const items = buyNowProduct
+        ? [{
+            productId: buyNowProduct.productId,
+            quantity: buyNowProduct.quantity,
+            size: buyNowProduct.size,
+            color: buyNowProduct.color
+          }]
+        : cart.items.map(item => ({
+            productId: item.productId._id,
+            quantity: item.quantity,
+            size: item.size,
+            color: item.color
+          }));
+
       const orderData = {
-        items: cart.items.map(item => ({
-          productId: item.productId._id,
-          quantity: item.quantity,
-          size: item.size,
-          color: item.color
-        })),
+        items,
         shippingAddress: {
           name: address?.name || '',
           phone: address?.phone || '',
@@ -191,7 +201,7 @@ const CheckoutPage = () => {
       };
 
       const order = await api.post<{ _id: string; orderId: string; total: number }>('/user/orders', orderData);
-      
+
       if (paymentMethod === 'online' && paymentSettings.razorpayEnabled) {
         const paymentSuccess = await initiateRazorpayPayment(order.orderId, order.total);
         if (!paymentSuccess) {
@@ -200,8 +210,11 @@ const CheckoutPage = () => {
           return;
         }
       }
-      
-      await clearCart();
+
+      // Only clear cart if using cart items, not for buy now
+      if (!buyNowProduct) {
+        await clearCart();
+      }
       toast({ title: 'Order placed successfully!' });
       navigate('/dashboard/orders');
     } catch (error: any) {
