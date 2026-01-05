@@ -251,6 +251,19 @@ const ProductsPage = () => {
         setShowSizeChartForm(false);
       }
 
+      // Load size inventory if available
+      if (fullProduct.sizeInventory) {
+        setSizeInventory({
+          S: fullProduct.sizeInventory.S || 0,
+          M: fullProduct.sizeInventory.M || 0,
+          L: fullProduct.sizeInventory.L || 0,
+          XL: fullProduct.sizeInventory.XL || 0,
+          XXL: fullProduct.sizeInventory.XXL || 0
+        });
+      } else {
+        setSizeInventory({ S: 0, M: 0, L: 0, XL: 0, XXL: 0 });
+      }
+
       setIsDialogOpen(true);
     } catch (error) {
       toast({ title: "Error loading product details", variant: "destructive" });
