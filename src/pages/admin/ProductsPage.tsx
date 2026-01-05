@@ -685,11 +685,31 @@ const ProductsPage = () => {
                     <Switch checked={formData.isNewArrival} onCheckedChange={(c) => setFormData({ ...formData, isNewArrival: c })} data-testid="switch-new-arrival" />
                   </div>
                   <div className="flex items-center justify-between">
-                    <Label>Best Seller</Label>
-                    <Switch checked={formData.isBestSeller} onCheckedChange={(c) => setFormData({ ...formData, isBestSeller: c })} data-testid="switch-best-seller" />
-                  </div>
+                  <Label>Best Seller</Label>
+                  <Switch checked={formData.isBestSeller} onCheckedChange={(c) => setFormData({ ...formData, isBestSeller: c })} data-testid="switch-best-seller" />
                 </div>
               </div>
+
+              <div className="col-span-2 border-t pt-4 mt-4">
+                <h4 className="font-semibold text-foreground mb-4">Size Inventory Management</h4>
+                <p className="text-sm text-muted-foreground mb-4">Set inventory for each size (S, M, L, XL, XXL)</p>
+                <div className="grid grid-cols-5 gap-3">
+                  {(['S', 'M', 'L', 'XL', 'XXL'] as const).map((size) => (
+                    <div key={size}>
+                      <Label className="text-sm">{size}</Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        value={sizeInventory[size]}
+                        onChange={(e) => setSizeInventory({ ...sizeInventory, [size]: parseInt(e.target.value) || 0 })}
+                        data-testid={`input-size-${size}`}
+                        placeholder="0"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
               <div className="flex justify-end gap-2">
                 <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancel</Button>
                 <Button type="submit" data-testid="button-save-product">{editingProduct ? "Update" : "Create"}</Button>
