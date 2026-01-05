@@ -95,6 +95,7 @@ const ProductSchema = new Schema<IProduct>({
   sku: { type: String, required: true, unique: true },
   stock: { type: Number, default: 0 },
   variants: [ProductVariantSchema],
+  sizeInventory: SizeInventorySchema,
   attributes: { type: Map, of: String },
   tags: [{ type: String }],
   sizeChart: SizeChartSchema,
