@@ -283,7 +283,8 @@ const ProductDetail = () => {
         description: "Thank you for your feedback. Your review will be displayed after approval."
       });
 
-      setReviewFormData({ rating: 5, title: '', comment: '' });
+      setReviewFormData({ rating: 5, title: '', comment: '', images: [] });
+      setReviewImages([]);
       setShowReviewForm(false);
 
       // Reload product to get updated reviews
