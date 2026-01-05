@@ -86,8 +86,10 @@ const ProductDetail = () => {
   const [reviewFormData, setReviewFormData] = useState({
     rating: 5,
     title: '',
-    comment: ''
+    comment: '',
+    images: [] as string[]
   });
+  const [reviewImages, setReviewImages] = useState<File[]>([]);
   const [submittingReview, setSubmittingReview] = useState(false);
 
   // Size chart modal state
