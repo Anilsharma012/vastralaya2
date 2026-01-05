@@ -40,6 +40,13 @@ interface Product {
     fieldNames: string[];
     rows: any[];
   };
+  sizeInventory?: {
+    S?: number;
+    M?: number;
+    L?: number;
+    XL?: number;
+    XXL?: number;
+  };
   isActive: boolean;
   isFeatured: boolean;
   isNewArrival: boolean;
