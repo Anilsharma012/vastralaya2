@@ -27,6 +27,8 @@ const ReviewsPage = () => {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "pending" | "approved">("all");
   const [selectedReview, setSelectedReview] = useState<Review | null>(null);
+  const [adminImages, setAdminImages] = useState<string[]>([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
