@@ -595,6 +595,39 @@ const ProductDetail = () => {
                 </button>
               )}
 
+              {product.sizeInventory && Object.values(product.sizeInventory).some(val => val > 0) && (
+                <div className="space-y-2">
+                  <span className="text-sm font-semibold text-foreground block">SIZE *</span>
+                  <div className="flex flex-wrap gap-2">
+                    {(['S', 'M', 'L', 'XL', 'XXL'] as const).map((size) => {
+                      const inventory = product.sizeInventory?.[size] || 0;
+                      const isAvailable = inventory > 0;
+                      const isSelected = selectedSize === size;
+
+                      return (
+                        <button
+                          key={size}
+                          onClick={() => isAvailable && setSelectedSize(size)}
+                          disabled={!isAvailable}
+                          className={`px-4 py-2 rounded-lg border-2 font-medium transition-colors ${
+                            isSelected
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : isAvailable
+                              ? 'border-border hover:border-primary cursor-pointer'
+                              : 'border-muted bg-muted/30 text-muted-foreground cursor-not-allowed'
+                          }`}
+                          data-testid={`button-size-${size}`}
+                          title={isAvailable ? `${size} - ${inventory} available` : `${size} - Out of stock`}
+                        >
+                          {size}
+                          {isAvailable && <span className="text-xs ml-1">({inventory})</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center gap-4">
                 <div>
                   <span className="text-sm font-semibold text-foreground block mb-2">QUANTITY</span>
