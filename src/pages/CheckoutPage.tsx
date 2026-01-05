@@ -232,8 +232,13 @@ const CheckoutPage = () => {
     }).format(price);
   };
 
-  const shippingCharge = total >= 999 ? 0 : 99;
-  const grandTotal = total + shippingCharge;
+  // Calculate total for buy now or cart
+  const checkoutTotal = buyNowProduct
+    ? (buyNowProduct.price * buyNowProduct.quantity)
+    : total;
+
+  const shippingCharge = checkoutTotal >= 999 ? 0 : 99;
+  const grandTotal = checkoutTotal + shippingCharge;
 
   if (isLoading || cartLoading) {
     return (
