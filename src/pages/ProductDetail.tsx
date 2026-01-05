@@ -222,6 +222,31 @@ const ProductDetail = () => {
     }
   };
 
+  const handleReviewImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    setReviewImages([...reviewImages, ...files]);
+
+    // Convert files to base64 and add to form data
+    for (const file of files) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setReviewFormData(prev => ({
+          ...prev,
+          images: [...prev.images, reader.result as string]
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeReviewImage = (index: number) => {
+    setReviewImages(reviewImages.filter((_, i) => i !== index));
+    setReviewFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }));
+  };
+
   const handleSubmitReview = async () => {
     if (!product) return;
 
@@ -249,7 +274,8 @@ const ProductDetail = () => {
         productId: product._id,
         rating: reviewFormData.rating,
         title: reviewFormData.title,
-        comment: reviewFormData.comment
+        comment: reviewFormData.comment,
+        images: reviewFormData.images
       });
 
       toast({
