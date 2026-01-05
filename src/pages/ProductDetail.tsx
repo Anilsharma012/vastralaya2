@@ -791,6 +791,37 @@ const ProductDetail = () => {
                       />
                     </div>
 
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-foreground">Add Photos (Optional)</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleReviewImageChange}
+                        disabled={submittingReview}
+                        className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
+                        data-testid="input-review-images"
+                      />
+                      {reviewFormData.images.length > 0 && (
+                        <div className="grid grid-cols-3 gap-2 mt-3">
+                          {reviewFormData.images.map((img, idx) => (
+                            <div key={idx} className="relative group">
+                              <img src={img} alt="Review" className="w-full h-20 object-cover rounded" />
+                              <button
+                                onClick={() => removeReviewImage(idx)}
+                                disabled={submittingReview}
+                                className="absolute top-0 right-0 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                                type="button"
+                                data-testid={`button-remove-image-${idx}`}
+                              >
+                                <X className="h-4 w-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                     <div className="flex gap-3">
                       <Button
                         variant="outline"
