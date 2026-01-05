@@ -67,6 +67,47 @@ const ReviewsPage = () => {
     }
   };
 
+  const handleAdminImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+
+    for (const file of files) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAdminImages(prev => [...prev, reader.result as string]);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeAdminImage = (index: number) => {
+    setAdminImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleUploadAdminImages = async () => {
+    if (!selectedReview || adminImages.length === 0) return;
+
+    setUploadingImages(true);
+    try {
+      const updatedImages = [...(selectedReview.images || []), ...adminImages];
+      await api.put(`/admin/reviews/${selectedReview._id}`, { images: updatedImages });
+
+      setReviews(reviews.map(r =>
+        r._id === selectedReview._id
+          ? { ...r, images: updatedImages }
+          : r
+      ));
+
+      setSelectedReview(prev => prev ? { ...prev, images: updatedImages } : null);
+      setAdminImages([]);
+
+      toast({ title: "Images added successfully" });
+    } catch (error) {
+      toast({ title: "Failed to upload images", variant: "destructive" });
+    } finally {
+      setUploadingImages(false);
+    }
+  };
+
   const filteredReviews = reviews.filter(r => {
     const matchSearch = r.title?.toLowerCase().includes(search.toLowerCase()) ||
                        r.comment?.toLowerCase().includes(search.toLowerCase()) ||
