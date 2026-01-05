@@ -10,6 +10,14 @@ export interface ISizeChart {
   rows: ISizeChartRow[];
 }
 
+export interface ISizeInventory {
+  S?: number;
+  M?: number;
+  L?: number;
+  XL?: number;
+  XXL?: number;
+}
+
 export interface IProductVariant {
   size?: string;
   color?: string;
