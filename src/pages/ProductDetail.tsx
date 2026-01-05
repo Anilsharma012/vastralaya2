@@ -137,7 +137,17 @@ const ProductDetail = () => {
 
   const handleAddToCart = async () => {
     if (!product) return;
-    
+
+    // Check if size selection is required and enforced
+    if (product.sizeInventory && Object.values(product.sizeInventory).some(val => val > 0) && !selectedSize) {
+      toast({
+        title: "Please select a size",
+        description: "You must select a size before adding to cart",
+        variant: "destructive"
+      });
+      return;
+    }
+
     if (!user) {
       toast({
         title: "Please Login",
@@ -146,11 +156,12 @@ const ProductDetail = () => {
       });
       return;
     }
-    
+
     setAddingToCart(true);
     try {
       const variant = product.variants[selectedVariant];
-      await addToCart(product._id, quantity, variant?.size, variant?.color);
+      const cartSize = selectedSize || variant?.size;
+      await addToCart(product._id, quantity, cartSize, variant?.color);
       toast({
         title: "Added to Cart",
         description: `${product.name} has been added to your cart`
