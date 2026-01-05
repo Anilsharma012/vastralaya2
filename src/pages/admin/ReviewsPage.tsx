@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Star, Check, X, Trash2, Search, Eye } from "lucide-react";
+import { Star, Check, X, Trash2, Search, Eye, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
