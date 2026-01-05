@@ -152,6 +152,9 @@ const ProductsPage = () => {
         rows: validRows
       } : undefined;
 
+      // Check if any size inventory is set
+      const hasSizeInventory = Object.values(sizeInventory).some(val => val > 0);
+
       const payload = {
         ...formData,
         slug,
@@ -160,7 +163,8 @@ const ProductsPage = () => {
         comparePrice: formData.comparePrice ? parseFloat(formData.comparePrice) : undefined,
         stock: parseInt(formData.stock) || 0,
         subcategoryId: formData.subcategoryId || undefined,
-        sizeChart
+        sizeChart,
+        sizeInventory: hasSizeInventory ? sizeInventory : undefined
       };
 
       if (editingProduct) {
