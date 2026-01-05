@@ -41,6 +41,7 @@ export interface IProduct extends Document {
   sku: string;
   stock: number;
   variants: IProductVariant[];
+  sizeInventory?: ISizeInventory;
   attributes: Record<string, string>;
   tags: string[];
   sizeChart?: ISizeChart;
