@@ -207,6 +207,16 @@ const ProductDetail = () => {
   const handleBuyNow = async () => {
     if (!product) return;
 
+    // Check if size selection is required and enforced
+    if (product.sizeInventory && Object.values(product.sizeInventory).some(val => val > 0) && !selectedSize) {
+      toast({
+        title: "Please select a size",
+        description: "You must select a size before proceeding to checkout",
+        variant: "destructive"
+      });
+      return;
+    }
+
     if (!user) {
       toast({
         title: "Please Login",
@@ -222,6 +232,7 @@ const ProductDetail = () => {
       const variant = product.variants[selectedVariant];
       const variantPrice = variant?.price || product.price;
       const variantImage = variant?.images?.[0] || product.images?.[0] || '/placeholder-product.jpg';
+      const cartSize = selectedSize || variant?.size;
 
       // Pass product data directly to checkout page via state
       navigate('/checkout', {
@@ -232,7 +243,7 @@ const ProductDetail = () => {
             price: variantPrice,
             image: variantImage,
             quantity,
-            size: variant?.size,
+            size: cartSize,
             color: variant?.color,
             variantId: variant?._id
           }
