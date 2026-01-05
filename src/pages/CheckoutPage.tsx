@@ -41,6 +41,9 @@ declare global {
 
 const CheckoutPage = () => {
   const { cart, total, clearCart, isLoading: cartLoading } = useCart();
+  const location = useLocation();
+  const buyNowProduct = (location.state as any)?.buyNowProduct;
+
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [selectedAddress, setSelectedAddress] = useState<string>("");
   const [paymentMethod, setPaymentMethod] = useState<string>("cod");
